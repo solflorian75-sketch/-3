@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Carta para Mi Amor</title>
+<style>
+    body {
+        font-family: 'Arial', sans-serif;
+        background: #ffe6f2;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .container {
+        text-align: center;
+        position: relative;
+    }
+
+    /* ✨ Pastel animado ✨ */
+    .cake {
+        width: 260px;
+        height: 230px;
+        background: pink;
+        position: relative;
+        margin: 0 auto;
+        border-radius: 150px 150px 0 0;
+        transform: rotate(-45deg);
+        animation: heartbeat 2s infinite ease-in-out;
+        box-shadow: 0 0 25px #ffb8d6, 0 0 50px #ffc8e1 inset;
+    }
+
+    @keyframes heartbeat {
+        0%   { transform: rotate(-45deg) scale(1); }
+        30%  { transform: rotate(-45deg) scale(1.05); }
+        60%  { transform: rotate(-45deg) scale(0.98); }
+        100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    .cake:before,
+    .cake:after {
+        content: "";
+        width: 260px;
+        height: 230px;
+        background: pink;
+        border-radius: 150px 150px 0 0;
+        position: absolute;
+    }
+
+    .cake:before {
+        transform: rotate(90deg);
+        top: 0;
+        left: 0;
+    }
+
+    .candle {
+        width: 10px;
+        height: 40px;
+        background: white;
+        position: absolute;
+        top: -50px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 5px;
+    }
+
+    .flame {
+        width: 12px;
+        height: 18px;
+        background: gold;
+        border-radius: 50%;
+        position: absolute;
+        top: -18px;
+        left: -1px;
+        animation: flicker 0.6s infinite alternate;
+    }
+
+    @keyframes flicker {
+        0% { transform: scale(1); background: #ffdb6e; }
+        100% { transform: scale(1.2); background: #ffc94d; }
+    }
+
+    .balloon {
+        width: 60px;
+        height: 70px;
+        background: #ff9ac6;
+        border-radius: 50%;
+        position: absolute;
+        top: -120px;
+        animation: float 3s ease-in-out infinite alternate;
+        box-shadow: 0 4px 10px #ff8cb7;
+    }
+
+    .balloon:after {
+        content: "";
+        width: 2px;
+        height: 40px;
+        background: #cc6c99;
+        position: absolute;
+        top: 70px;
+        left: 50%;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(-20px); }
+    }
+
+    #balloon1 { left: -100px; }
+    #balloon2 { right: -100px; background:#ffc1d9; }
+
+    .card {
+        margin-top: 30px;
+        background: white;
+        width: 300px;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        display: none;
+        animation: fade 0.8s ease forwards;
+    }
+
+    @keyframes fade {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .btn {
+        background: #ff7fbf;
+        border: none;
+        padding: 12px 20px;
+        font-size: 16px;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        margin-top: 20px;
+        transition: 0.2s;
+    }
+    .btn:hover {
+        background: #ff68b5;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <div class="balloon" id="balloon1"></div>
+    <div class="balloon" id="balloon2"></div>
+
+    <div class="cake">
+        <div class="candle">
+            <div class="flame"></div>
+        </div>
+    </div>
+
+    <button class="btn" onclick="openCard()">Abrir Carta 💌</button>
+
+    <div class="card" id="card">
+        <h2>Para mi amor 💖</h2>
+        <p style="white-space: pre-line; font-size: 15px;">
+
+Mi reina preciosa, hoy cumples un añito más de vida y yo estoy más que agradecida por estar contigo hoy también. Desde que te conocí supe que serías la luz de mis ojos y hasta ahora no creo haberme equivocado.
+
+Hemos tenido problemas pero eso no hace menos el amor que siento por ti; de hecho, me han ayudado a cambiar mi forma de ser para bien. Saber entenderte y ser paciente es algo que yo nunca haría por nadie, pero sé que tú lo mereces.
+
+Hoy no hay regalos materiales, solo esta cartita y de verdad espero que sea suficiente. Te amo mucho, más que nadie nunca…
+
+Espero verte cumpliendo más añitos a mi lado y que tu vida sea cada vez mejor para ti, besitos princesa :3.
+        </p>
+    </div>
+</div>
+
+<script>
+function openCard() {
+    document.getElementById("card").style.display = "block";
+}
+</script>
+
+</body>
+</html>
